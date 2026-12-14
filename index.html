@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Святковий сюрприз 🎄</title>
+  <style>
+    :root{
+      --bg1:#0b2c2c;
+      --bg2:#123d3d;
+      --card:#ffffff14;
+      --line:#ffffff24;
+      --gold:#f7d58b;
+      --gold-2:#ffefbb;
+      --cream:#fffaf0;
+      --red:#d84f57;
+      --green:#1b6b59;
+      --text:#f9f5ea;
+      --muted:#d7dbcf;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(247,213,139,.18), transparent 25%),
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.08), transparent 25%),
+        linear-gradient(180deg, var(--bg2), var(--bg1));
+      overflow-x:hidden;
+    }
+    .snow{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+    .flake{position:absolute; top:-10vh; opacity:.85; animation:fall linear infinite; filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}
+    @keyframes fall{to{transform:translateY(115vh) translateX(15px) rotate(360deg)}}
+
+    .wrap{position:relative; z-index:1; min-height:100%; display:flex; align-items:center; justify-content:center; padding:18px}
+    .app{
+      width:min(100%, 760px);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .heroBar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; padding:16px 18px; border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    }
+    .logo{font-weight:800; letter-spacing:.12em; color:var(--gold); font-size:12px}
+    .badge{font-size:12px; padding:8px 12px; border:1px solid rgba(255,255,255,.24); border-radius:999px; color:var(--muted)}
+    [hidden]{display:none!important}.screen{display:none; padding:24px 22px 28px; min-height:660px}
+    .screen.active{display:block; animation:fade .45s ease}
+    @keyframes fade{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+    .center{display:flex; flex-direction:column; align-items:center; text-align:center}
+    .eyebrow{font-size:12px; letter-spacing:.24em; color:var(--gold); margin-top:8px}
+    h1,h2,h3{margin:0}
+    .title{font-family:Georgia, 'Times New Roman', serif; font-size:clamp(36px, 8vw, 62px); line-height:1.04; margin:14px 0 12px}
+    .subtitle{max-width:540px; color:var(--muted); line-height:1.7; font-size:17px}
+    .accent{color:var(--gold-2)}
+
+    .orb{
+      width:136px; height:136px; margin:18px auto 12px; border-radius:50%;
+      display:grid; place-items:center; font-size:68px;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: inset 0 0 20px rgba(255,255,255,.08), 0 16px 30px rgba(0,0,0,.2);
+      animation:float 4.2s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform:translateY(-10px)}}
+
+    .btnRow{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:22px}
+    .btn{
+      appearance:none; border:none; cursor:pointer; font:inherit; font-weight:800;
+      padding:15px 22px; border-radius:16px; transition:.25s ease; text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#163931; box-shadow:0 10px 22px rgba(247,213,139,.18)}
+    .btn-secondary{background:rgba(255,255,255,.08); color:var(--text); border:1px solid rgba(255,255,255,.18)}
+
+    .progress{display:flex; justify-content:center; gap:8px; margin:18px 0 0}
+    .dot{width:10px; height:10px; border-radius:99px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.15)}
+    .dot.on{background:var(--gold); box-shadow:0 0 0 4px rgba(247,213,139,.12)}
+
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px}
+    .cardBtn{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.16); color:var(--text); border-radius:22px; padding:18px 12px; cursor:pointer;
+      min-height:170px; box-shadow:var(--shadow); transition:.25s ease; text-align:center;
+    }
+    .cardBtn:hover{transform:translateY(-3px)}
+    .cardBtn.active{border-color:rgba(247,213,139,.5); box-shadow:0 0 0 2px rgba(247,213,139,.12), var(--shadow); transform:translateY(-4px)}
+    .icon{font-size:40px; margin-top:6px; display:block}
+    .cardTitle{font-weight:800; font-size:18px; margin-top:10px}
+    .cardText{font-size:14px; color:var(--muted); line-height:1.5; margin-top:8px}
+    .hint{margin-top:16px; color:var(--gold); min-height:24px; font-weight:600}
+
+    .giftZone{display:grid; place-items:center; margin-top:24px}
+    .giftWrap{position:relative; width:min(82vw, 260px); height:min(82vw, 260px); cursor:pointer; filter:drop-shadow(0 20px 35px rgba(0,0,0,.25));}
+    .giftBox, .giftLid{position:absolute; left:0; right:0; margin:auto; border-radius:18px}
+    .giftBox{bottom:0; width:100%; height:69%; background:linear-gradient(180deg, #ef646b, #c63d48);}
+    .giftLid{top:16%; width:108%; height:25%; background:linear-gradient(180deg, #ff7c84, #d94d58); transform-origin:18% 90%; transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+    .ribbonV, .ribbonH{position:absolute; background:linear-gradient(180deg, #ffeebf, #f6d27f)}
+    .ribbonV{width:18%; height:100%; left:41%; top:0}
+    .ribbonH{height:14%; width:108%; left:-4%; top:36%}
+    .bow{position:absolute; top:0; left:50%; transform:translateX(-50%); width:95px; height:60px}
+    .bow:before,.bow:after{content:""; position:absolute; width:44px; height:44px; border:10px solid var(--gold-2); border-radius:50px 50px 14px 50px; top:8px; background:rgba(255,255,255,.06)}
+    .bow:before{left:0; transform:rotate(-35deg)}
+    .bow:after{right:0; transform:scaleX(-1) rotate(-35deg)}
+    .giftWrap.open .giftLid{transform:rotate(-38deg) translate(-18px,-38px)}
+    .pulse{animation:pulse 1.8s infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+    .giftCaption{margin-top:18px; color:var(--muted); text-align:center; line-height:1.6}
+
+    .messageCard{
+      position:relative; margin-top:24px; border-radius:28px; padding:28px 22px; overflow:hidden;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.2), transparent 30%),
+        linear-gradient(180deg, rgba(255,248,233,.98), rgba(255,251,242,.92));
+      color:#1e2a28; box-shadow:0 24px 50px rgba(0,0,0,.2);
+      border:1px solid rgba(255,255,255,.5);
+    }
+    .messageCard:before{
+      content:""; position:absolute; inset:auto -30px -40px auto; width:140px; height:140px; border-radius:50%;
+      background:rgba(247,213,139,.28); filter:blur(8px);
+    }
+    .toLine{font-size:13px; letter-spacing:.2em; color:#7b6e4c; text-transform:uppercase}
+    .greeting{font-family:Georgia, 'Times New Roman', serif; font-size:clamp(28px, 6vw, 46px); color:#163931; margin:8px 0 10px}
+    .messageText{font-size:17px; line-height:1.8; color:#30413d; white-space:pre-line}
+    .sign{margin-top:18px; font-weight:800; color:#1b6b59}
+    .note{margin-top:10px; font-size:13px; color:#63716e}
+
+    .confetti{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:4}
+    .piece{position:absolute; width:10px; height:16px; border-radius:3px; opacity:.9; animation:confetti 3.5s ease-in forwards}
+    @keyframes confetti{0%{transform:translateY(-12vh) rotate(0)}100%{transform:translateY(115vh) rotate(720deg); opacity:.98}}
+
+    .footerNote{margin-top:18px; text-align:center; color:#bfc8bd; font-size:12px; line-height:1.5}
+    .smallLink{color:var(--gold-2); text-decoration:none}
+
+    @media (max-width:640px){
+      .screen{padding:18px 16px 22px; min-height:auto}
+      .cards{grid-template-columns:1fr}
+      .cardBtn{min-height:unset}
+      .heroBar{padding:14px 14px}
+      .badge{font-size:11px; padding:7px 10px}
+    }
+  
+.runnerHud{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;color:var(--gold);font-weight:800;gap:10px}.runnerTrack{height:8px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-bottom:14px}.runnerTrack div{height:100%;width:0;background:var(--gold);transition:width .2s}.runnerCanvas{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #ffffff35;touch-action:none;background:#173c50}.gameStatus{min-height:52px;text-align:center;color:var(--gold-2);margin:14px 0 0;line-height:1.5}.jumpBtn{min-width:180px;touch-action:manipulation}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.runnerHelp{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <div class="wrap">
+    <div class="app">
+      <div class="heroBar">
+        <div class="logo">✦ HOLIDAY SURPRISE ✦</div>
+        <div class="badge">Для особливого колеги 🎁</div>
+      </div>
+
+      <section class="screen active" id="screen1">
+        <div class="center">
+          <div class="orb">🎄</div>
+          <div class="eyebrow">НЕВЕЛИКИЙ НОВОРІЧНИЙ КВЕСТ</div>
+          <h1 class="title">У тебе є <span class="accent">святковий сюрприз</span></h1>
+          <p class="subtitle">Цей подарунок прийшов не просто так. Попереду кілька маленьких чарівних кроків — і наприкінці на тебе чекатиме тепле привітання від Таємного Санти ✨</p>
+          <div class="btnRow">
+            <button class="btn btn-primary" id="startBtn">Почати магію</button>
+          </div>
+          <div class="progress"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen2">
+        <div class="center">
+          <h2 class="title" style="font-size:clamp(30px,7vw,50px)">Запусти зимову магію</h2>
+          <p class="subtitle">Натисни на три чарівні символи. Коли всі вони засяють, ти зможеш відкрити свій сюрприз.</p>
+        </div>
+
+        <div class="cards">
+          <button class="cardBtn" data-magic="snowflake">
+            <span class="icon">❄️</span>
+            <div class="cardTitle">Сніжинка</div>
+            <div class="cardText">Додай трішки зимового сяйва.</div>
+          </button>
+          <button class="cardBtn" data-magic="bell">
+            <span class="icon">🔔</span>
+            <div class="cardTitle">Дзвіночок</div>
+            <div class="cardText">Поклич святковий настрій.</div>
+          </button>
+          <button class="cardBtn" data-magic="star">
+            <span class="icon">⭐</span>
+            <div class="cardTitle">Зірка</div>
+            <div class="cardText">Запали фінальну іскру дива.</div>
+          </button>
+        </div>
+
+        <div class="center">
+          <div class="hint" id="hint">Активовано 0 із 3 символів</div>
+          <div class="btnRow">
+            <button class="btn btn-primary" id="toGiftBtn" disabled style="opacity:.45; cursor:not-allowed">До гри</button>
+          </div>
+          <div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </section>
+
+      <section class="screen" id="catchScreen">
+<div class="center"><h2 class="title" style="font-size:clamp(30px,7vw,50px)">Злови премію! 💸</h2><p class="subtitle">Злови 10 зелених клітинок із бонусами. Червоні помилки та пропущені клітинки нічого не віднімають. Тут неможливо програти!</p></div>
+<div class="runnerHud"><span id="catchScore">0 / 100 балів</span><span id="catchCount">0 / 10</span></div><div class="runnerTrack"><div id="catchProgress"></div></div>
+<canvas class="runnerCanvas" id="catchCanvas" width="480" height="400" aria-label="Злови бонуси кошиком"></canvas>
+<div class="gameStatus" id="catchStatus" role="status">Премія вже в дорозі!</div>
+<div class="btnRow"><button class="btn btn-primary" id="catchStart">Почати гру</button><button class="btn btn-secondary" id="catchLeft" hidden>← Ліворуч</button><button class="btn btn-secondary" id="catchRight" hidden>Праворуч →</button><button class="btn btn-primary" id="catchNext" hidden>До наступної гри 🎅</button></div><div class="runnerHelp">Веди кошик пальцем або мишею. На клавіатурі — ← →.</div><div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+</section><section class="screen" id="gameScreen">
+        <div class="center"><h2 class="title" style="font-size:clamp(30px,7vw,50px)">Втеча у відпустку!</h2><p class="subtitle">Кожен вдалий стрибок — 20 балів. Збери 100, щоб відкрити подарунок!</p></div>
+        <div class="runnerHud"><span id="gameScore">0 / 100 балів</span><span id="gameCount">0 / 5</span></div><div class="runnerTrack"><div id="gameProgress"></div></div>
+        <canvas class="runnerCanvas" id="runner" width="640" height="300" aria-label="Гра: Санта перестрибує перешкоди"></canvas>
+        <div class="gameStatus" id="gameStatus" role="status">Готовий до пригоди?</div>
+        <div class="btnRow"><button class="btn btn-primary" id="gameStart">Почати гру</button><button class="btn btn-primary jumpBtn" id="gameJump" hidden>↑ Стрибок</button><button class="btn btn-primary" id="gameNext" hidden>Відкрити подарунок 🎁</button></div>
+        <div class="runnerHelp">Торкнись ігрового поля або натисни «Стрибок». На комп’ютері — пробіл або ↑.</div>
+        <div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+      </section>
+      <section class="screen" id="screen3">
+        <div class="center">
+          <div class="eyebrow">ФІНАЛ</div>
+          <h2 class="title" style="font-size:clamp(30px,7vw,50px)">Відкрий свій подарунок</h2>
+          <p class="subtitle">Торкнись коробки — всередині заховалося дещо особливе 💛</p>
+        </div>
+
+        <div class="giftZone">
+          <div class="giftWrap pulse" id="giftWrap" aria-label="Подарунок" role="button" tabindex="0">
+            <div class="giftLid">
+              <div class="ribbonV"></div>
+              <div class="ribbonH"></div>
+            </div>
+            <div class="giftBox">
+              <div class="ribbonV"></div>
+              <div class="ribbonH"></div>
+            </div>
+            <div class="bow"></div>
+          </div>
+          <div class="giftCaption" id="giftCaption">Натисни на коробку, щоб побачити привітання від Таємного Санти</div>
+        </div>
+
+        <div class="messageCard" id="messageCard" hidden>
+          <div class="toLine">для тебе</div>
+          <div class="greeting" id="greetingTitle">Зі святами, колего! 🎄</div>
+          <div class="messageText" id="messageText"></div>
+          <div class="sign" id="messageSign">— Твій Таємний Санта ✨</div>
+          <div class="note">Нехай цей подарунок подарує трохи радості, затишку і святкового настрою.</div>
+        </div>
+
+        <div class="btnRow" style="margin-top:18px">
+          <button class="btn btn-secondary" id="replayBtn">Пройти ще раз</button>
+        </div>
+
+        <div class="progress"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+        
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const wishes = [
+  [
+    "Нехай здійснюються мрії! ✨",
+    "Бажаю, щоб 2027 рік приніс більше приводів усміхатися, приємних несподіванок і часу на те, що справді любиш. Нехай поруч будуть близькі люди, а вдома панують тепло та спокій."
+  ],
+  [
+    "Твоя порція новорічного дива 🎄",
+    "Нехай у новому році буде більше добрих новин, затишних вечорів і маленьких перемог. Бажаю сил для великих задумів та часу для відпочинку без жодних докорів сумління!"
+  ],
+  [
+    "Зі святами та новими можливостями!",
+    "Бажаю цікавих ідей, натхнення та сміливості втілювати задумане. Нехай кожен новий день приносить щось хороше, навіть якщо це просто смачна кава й чудовий настрій."
+  ],
+  [
+    "Магія вже поруч 💫",
+    "Нехай життя приємно дивує, плани здійснюються, а найкращі моменти трапляються саме тоді, коли їх не очікуєш. Бажаю здоров’я, миру та душевної рівноваги."
+  ],
+  [
+    "Новорічний баланс знайдено!",
+    "Бажаю, щоб у 2027 році баланс радості завжди був позитивним, витрати нервів — мінімальними, а прибуток щасливих моментів перевершив усі прогнози. Зі святами!"
+  ],
+  [
+    "Тепла тобі цієї зими 🤍",
+    "Нехай зимові вечори будуть затишними, зустрічі — щирими, а ранки починаються з хороших новин. Бажаю більше часу з тими, хто дорогий серцю."
+  ],
+  [
+    "Тільки приємних сюрпризів! 🎁",
+    "Бажаю, щоб новий рік був щедрим на несподівані радощі, цікаві подорожі та вдалі рішення. Нехай усе важливе складається, а дрібниці не псують настрою."
+  ],
+  [
+    "Нехай щастить у всьому!",
+    "Бажаю, щоб удача була постійним супутником, робота приносила задоволення, а вихідні тривали у відчуттях якомога довше. І нехай завжди знаходиться час на себе."
+  ],
+  [
+    "Рік без зайвих дедлайнів 😉",
+    "Нехай завдання виконуються легко, зустрічі закінчуються вчасно, а всі термінові справи виявляються не такими вже й терміновими. Бажаю спокою, гармонії та веселих свят!"
+  ],
+  [
+    "Більше моментів для себе 🌟",
+    "Бажаю не відкладати мрії на потім, частіше робити те, що надихає, і знаходити радість у простих речах. Нехай новий рік буде саме твоїм."
+  ],
+  [
+    "Святкове перезавантаження",
+    "Нехай ці свята подарують можливість відновити сили, відпустити зайві турботи й зустріти новий рік з легкістю. Бажаю здоров’я, енергії та чудових людей поруч."
+  ],
+  [
+    "Нехай усе буде добре 💛",
+    "Бажаю миру, безпеки та впевненості в завтрашньому дні. Нехай у житті буде більше світла, теплих обіймів і моментів, які хочеться запам’ятати назавжди."
+  ],
+  [
+    "На хвилі удачі!",
+    "Нехай кожна нова можливість веде до чогось доброго, а несподівані повороти стають початком чудових історій. Бажаю віри в себе та приємних відкриттів."
+  ],
+  [
+    "Кава, затишок і гарні новини ☕",
+    "Бажаю смачних ранків, спокійних робочих днів, веселих вечорів та вихідних, наповнених улюбленими справами. Нехай у новому році буде більше приводів сказати: «Як же добре!»"
+  ],
+  [
+    "Твій особистий святковий бонус",
+    "Нехай 2027 рік нарахує тобі бонуси у вигляді радості, здоров’я, натхнення та здійснених бажань. А ліміт на щасливі моменти буде безмежним!"
+  ],
+  [
+    "Новий рік — нові історії 📖",
+    "Бажаю, щоб наступний розділ життя був сповнений добрих зустрічей, захопливих пригод і теплих спогадів. Нехай у ньому буде багато щасливих сторінок."
+  ],
+  [
+    "Зірки на твоєму боці ⭐",
+    "Нехай усе, до чого прагнеш, поступово стає реальністю. Бажаю терпіння для складного, сміливості для нового та радості від кожного кроку вперед."
+  ],
+  [
+    "Трохи магії для чудового колеги",
+    "Дякую за внесок у нашу спільну роботу й атмосферу в команді. Бажаю, щоб твої зусилля цінували, ідеї підтримували, а кожен день залишав місце для чогось приємного."
+  ],
+  [
+    "Нехай рік буде щедрим!",
+    "Бажаю достатку, міцного здоров’я, взаєморозуміння та часу для маленьких і великих радощів. Нехай здійсниться навіть те бажання, про яке поки нікому не розповідаєш."
+  ],
+  [
+    "Свята — час для дива 🎅",
+    "Нехай цей подарунок стане маленьким нагадуванням, що приємні речі трапляються без особливого приводу. Бажаю, щоб у новому році таких моментів було якомога більше."
+  ]
+];
+    let previousWish = -1;
+    const defaults = {
+      to: 'колего',
+      from: 'Твій Таємний Санта ✨',
+      title: 'Зі святами, колего! 🎄',
+      msg: `Бажаю тобі теплих свят, гарного настрою, затишку та приємних моментів.
+
+Нехай у новому році буде більше радості, натхнення, сил для нових звершень і маленьких див кожного дня.
+
+Дякую, що ти робиш робочі будні світлішими. Насолоджуйся сюрпризом і посміхнись — сьогодні для цього є чудова причина 💛`
+    };
+
+    const params = new URLSearchParams(location.search);
+    const data = {
+      to: params.get('to') || defaults.to,
+      from: params.get('from') || defaults.from,
+      title: params.get('title') || defaults.title,
+      msg: params.get('msg') || defaults.msg
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const screens = ['screen1','screen2','catchScreen','gameScreen','screen3'];
+    function showScreen(id){
+      screens.forEach(s => $(s).classList.toggle('active', s===id));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Personalize message
+    $('greetingTitle').textContent = data.title.replace('{to}', data.to);
+    $('messageText').textContent = '';
+    $('messageSign').textContent = `— ${data.from}`;
+
+    // Snow
+    const snow = $('snow');
+    for(let i=0;i<42;i++){
+      const s = document.createElement('span');
+      s.className = 'flake';
+      s.textContent = Math.random() > .55 ? '•' : '✦';
+      s.style.left = Math.random()*100 + '%';
+      s.style.fontSize = (7 + Math.random()*12) + 'px';
+      s.style.animationDuration = (8 + Math.random()*16) + 's';
+      s.style.animationDelay = (-Math.random()*20) + 's';
+      snow.appendChild(s);
+    }
+
+    // Flow
+    $('startBtn').addEventListener('click', () => showScreen('screen2'));
+
+    const magicButtons = [...document.querySelectorAll('.cardBtn')];
+    const activated = new Set();
+    magicButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.magic;
+        activated.add(key);
+        btn.classList.add('active');
+        $('hint').textContent = `Активовано ${activated.size} із 3 символів`;
+        if(activated.size === 3){
+          $('hint').textContent = 'Готово! Магія спрацювала — час для маленької пригоди ✨';
+          $('toGiftBtn').disabled = false;
+          $('toGiftBtn').style.opacity = '1';
+          $('toGiftBtn').style.cursor = 'pointer';
+        }
+      });
+    });
+
+    $('toGiftBtn').addEventListener('click', () => {showScreen('catchScreen'); resetCatch();});
+    const canvas=$('runner'), ctx=canvas.getContext('2d');
+    let phase='idle', score=0, y=0, vy=0, obs=[], frame=0, last=0, clock=0;
+    const ground=246, px=100, pw=39, ph=48, speed=205;
+    function hud(){ $('gameScore').textContent=score+' / 100 балів'; $('gameCount').textContent=(score/20)+' / 5'; $('gameProgress').style.width=score+'%'; }
+    function draw(){
+      const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#15354c');g.addColorStop(1,'#527d87');ctx.fillStyle=g;ctx.fillRect(0,0,640,300);
+      ctx.fillStyle='#ffefbb';ctx.beginPath();ctx.arc(540,48,23,0,Math.PI*2);ctx.fill();
+      for(let i=0;i<34;i++){ctx.fillStyle='#ffffff99';ctx.beginPath();ctx.arc((i*79+17)%640,(i*43+11)%165,1.5,0,7);ctx.fill();}
+      for(let i=0;i<9;i++){const x=i*86-30;ctx.fillStyle=i%2?'#234f57':'#315d65';ctx.beginPath();ctx.moveTo(x,245);ctx.lineTo(x+39,112+(i%3)*20);ctx.lineTo(x+78,245);ctx.fill();}
+      ctx.fillStyle='#e9f5f3';ctx.fillRect(0,ground,640,54);ctx.fillStyle='#c4dedf';for(let i=0;i<12;i++){ctx.fillRect(((i*67-clock*speed*.5)%640+640)%640,270,27,3);}
+      ctx.textAlign='center';ctx.textBaseline='bottom';ctx.font='46px system-ui';ctx.fillText('🎅',px+pw/2,ground-y+2);
+      for(const o of obs){ctx.fillStyle='#9d3747';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.strokeStyle='#ffadad';ctx.strokeRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textBaseline='middle';ctx.fillText(o.label,o.x+o.w/2,ground-o.h/2);}
+    }
+    function resetGame(){cancelAnimationFrame(frame);phase='idle';score=0;y=0;vy=0;clock=0;obs=[];hud();draw();$('gameStart').hidden=false;$('gameStart').textContent='Почати гру';$('gameJump').hidden=true;$('gameNext').hidden=true;$('gameStatus').textContent='Готовий до пригоди?';}
+    function startGame(){resetGame();phase='running';obs=Array.from({length:5},(_,i)=>({x:420+i*350,w:84,h:32,passed:false,label:['ПЛАНИ','БЮДЖЕТ','ДЕДЛАЙНИ','МІТИ','ПРАВКИ'][i]}));$('gameStart').hidden=true;$('gameJump').hidden=false;$('gameStatus').textContent='Стрибай, коли перешкода наблизиться!';last=performance.now();frame=requestAnimationFrame(tick);}
+    function jump(){if(phase==='running' && y<=0){vy=540;}}
+    function finish(win){phase=win?'won':'lost';$('gameJump').hidden=true;$('gameNext').hidden=!win;$('gameStart').hidden=win;$('gameStart').textContent='Спробувати ще раз';$('gameStatus').textContent=win?'100 балів! Санта врятував свято! 🎉':'Ой! Санта зачепив перешкоду. Спробуй ще раз!';if(win)launchConfetti();}
+    function tick(t){if(phase!=='running')return;const dt=Math.min((t-last)/1000,.035);last=t;clock+=dt;y=Math.max(0,y+vy*dt);vy-=1050*dt;if(y===0&&vy<0)vy=0;for(const o of obs){o.x-=speed*dt;if(o.x<px+pw-7 && o.x+o.w>px+7 && y<o.h-5){draw();finish(false);return;}if(!o.passed && o.x+o.w<=px){o.passed=true;score+=20;hud();}}draw();if(score>=100){finish(true);return;}frame=requestAnimationFrame(tick);}
+    $('gameStart').onclick=startGame;$('gameJump').onclick=jump;canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump();});document.addEventListener('keydown',e=>{if(!$('gameScreen').classList.contains('active'))return;if(e.code==='Space'||e.code==='ArrowUp'){if(phase==='running'){e.preventDefault();jump();}}});$('gameNext').onclick=()=>{if(phase==='won')showScreen('screen3');};resetGame();
+
+    const cc=$('catchCanvas'), cx=cc.getContext('2d');
+    let catchFrame=0, catchPhase='idle', caught=0, basket=240, drops=[], catchLast=0, spawn=0, serial=0;
+    const clampBasket=x=>Math.max(47,Math.min(433,x));
+    function catchHud(){ $('catchScore').textContent=caught*10+' / 100 балів';$('catchCount').textContent=caught+' / 10';$('catchProgress').style.width=caught*10+'%'; }
+    function drawCatch(){
+      cx.fillStyle='#123c32';cx.fillRect(0,0,480,400);cx.strokeStyle='#ffffff18';cx.lineWidth=1;
+      for(let x=0;x<=480;x+=40){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,400);cx.stroke();}
+      for(let y=0;y<=400;y+=32){cx.beginPath();cx.moveTo(0,y);cx.lineTo(480,y);cx.stroke();}
+      cx.textAlign='center';cx.textBaseline='middle';cx.font='bold 13px system-ui';cx.fillStyle='#a7d9bd';cx.fillText('A       B       C       D       E       F       G       H',240,18);
+      for(const d of drops){cx.fillStyle=d.good?'#278c57':'#aa3d49';cx.fillRect(d.x,d.y,78,36);cx.strokeStyle=d.good?'#9ce3ac':'#ffacac';cx.strokeRect(d.x,d.y,78,36);cx.fillStyle='#fff';cx.font='bold 15px system-ui';cx.fillText(d.label,d.x+39,d.y+18);}
+      cx.fillStyle='#f7d58b';cx.beginPath();cx.moveTo(basket-47,350);cx.lineTo(basket+47,350);cx.lineTo(basket+36,386);cx.lineTo(basket-36,386);cx.closePath();cx.fill();cx.fillStyle='#233c2b';cx.font='bold 15px system-ui';cx.fillText('ПРЕМІЯ',basket,368);
+    }
+    function resetCatch(){cancelAnimationFrame(catchFrame);catchPhase='idle';caught=0;basket=240;drops=[];spawn=0;serial=0;catchHud();drawCatch();$('catchStart').hidden=false;$('catchLeft').hidden=true;$('catchRight').hidden=true;$('catchNext').hidden=true;$('catchStatus').textContent='Премія вже в дорозі!';}
+    function startCatch(){resetCatch();catchPhase='running';$('catchStart').hidden=true;$('catchLeft').hidden=false;$('catchRight').hidden=false;$('catchStatus').textContent='Лови зелені клітинки +10!';catchLast=performance.now();catchFrame=requestAnimationFrame(catchTick);}
+    function catchTick(t){if(catchPhase!=='running')return;const dt=Math.min((t-catchLast)/1000,.05);catchLast=t;spawn-=dt;
+      if(spawn<=0){const good=serial++%3!==2;drops.push({x:12+Math.random()*378,y:-36,good,label:good?'+10 ₴':['#REF!','#DIV/0!','Правки'][Math.floor(Math.random()*3)]});spawn=.78;}
+      for(const d of drops){d.y+=120*dt;if(!d.done&&d.y+36>=350&&d.y<386&&d.x+78>basket-44&&d.x<basket+44){d.done=true;if(d.good){caught++;catchHud();$('catchStatus').textContent='Чудово! Бонус зараховано ✨';}else $('catchStatus').textContent='Без штрафів! Лови наступний бонус.';if(caught===10)break;}}
+      drops=drops.filter(d=>!d.done&&d.y<400);drawCatch();if(caught>=10){catchPhase='won';$('catchLeft').hidden=true;$('catchRight').hidden=true;$('catchNext').hidden=false;$('catchStatus').textContent='100 балів! Премію погоджено! 🎉';launchConfetti();return;}catchFrame=requestAnimationFrame(catchTick);
+    }
+    function moveBasket(e){if(catchPhase!=='running')return;const r=cc.getBoundingClientRect();basket=clampBasket((e.clientX-r.left)*480/r.width);}
+    cc.addEventListener('pointerdown',e=>{e.preventDefault();cc.setPointerCapture(e.pointerId);moveBasket(e);});cc.addEventListener('pointermove',moveBasket);
+    $('catchStart').onclick=startCatch;$('catchLeft').onclick=()=>basket=clampBasket(basket-65);$('catchRight').onclick=()=>basket=clampBasket(basket+65);
+    document.addEventListener('keydown',e=>{if(catchPhase!=='running'||!$('catchScreen').classList.contains('active'))return;if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();basket=clampBasket(basket+(e.code==='ArrowLeft'?-35:35));}});
+    $('catchNext').onclick=()=>{if(catchPhase==='won'){showScreen('gameScreen');resetGame();}};resetCatch();
+    let opened = false;
+    function launchConfetti(){
+      const confetti = $('confetti');
+      const colors = ['#f7d58b','#ff7c84','#ffffff','#7de2c6','#ffd3de'];
+      for(let i=0;i<90;i++){
+        const p = document.createElement('span');
+        p.className = 'piece';
+        p.style.left = Math.random()*100 + '%';
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        p.style.animationDelay = (Math.random()*0.7) + 's';
+        p.style.animationDuration = (2.7 + Math.random()*1.2) + 's';
+        p.style.transform = `translateY(-12vh) rotate(${Math.random()*80}deg)`;
+        confetti.appendChild(p);
+        setTimeout(()=>p.remove(), 4500);
+      }
+    }
+
+    function openGift(){
+      if(opened) return;
+      opened = true;
+      let index = Math.floor(Math.random() * wishes.length);
+      if (index === previousWish) index = (index + 1 + Math.floor(Math.random() * (wishes.length - 1))) % wishes.length;
+      previousWish = index;
+      $('greetingTitle').textContent = params.get('title') || wishes[index][0];
+      $('messageText').textContent = `Привіт, ${data.to}!\n\n${params.get('msg') || wishes[index][1]}`;
+      $('giftWrap').classList.add('open');
+      $('giftWrap').classList.remove('pulse');
+      $('giftCaption').textContent = 'Твій сюрприз уже відкрився 💛';
+      setTimeout(() => {
+        $('messageCard').hidden = false;
+        $('messageCard').scrollIntoView({behavior:'smooth', block:'start'});
+      }, 620);
+      launchConfetti();
+    }
+
+    $('giftWrap').addEventListener('click', openGift);
+    $('giftWrap').addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); }
+    });
+
+    $('replayBtn').addEventListener('click', () => {
+      opened = false;
+      resetCatch();
+      resetGame();
+      activated.clear();
+      magicButtons.forEach(b => b.classList.remove('active'));
+      $('hint').textContent = 'Активовано 0 із 3 символів';
+      $('toGiftBtn').disabled = true;
+      $('toGiftBtn').style.opacity = '.45';
+      $('toGiftBtn').style.cursor = 'not-allowed';
+      $('giftWrap').classList.remove('open');
+      $('giftWrap').classList.add('pulse');
+      $('giftCaption').textContent = 'Натисни на коробку, щоб побачити привітання від Таємного Санти';
+      $('messageCard').hidden = true;
+      showScreen('screen1');
+    });
+  </script>
+</body>
+</html>
